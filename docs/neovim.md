@@ -15,4 +15,4 @@ LSP は `lua_ls`、`ts_ls`、`pyright` を有効にします。必要な実行�
 
 独自キーは `lua/config/keymaps.lua` とプラグイン側の設定で定義しています。検索・補完・ツリーなどのキーは `cheat nvim` で確認できます。Ctrl+H/J/K/L は vim-tmux-navigator と tmux の設定を組み合わせてウィンドウ・ペイン間を移動します。
 
-Neovim の `unnamedplus` は OSC52 のコピー・貼り付けを使用します。リモート端末ではコピーの受信と貼り付けの応答をそれぞれ確認してください。
+Neovim の `unnamedplus` は OSC52 のコピー・貼り付けを使用します。tmux 3.4 を使った疑似端末の検証では、コピーは外側の端末に届きましたが、OSC52 の読み取り要求は外側に届きませんでした。tmux 内で Windows のクリップボードから貼り付ける場合は、Neovim を挿入モードにして端末アプリの貼り付け操作を使います。Windows 実機での送受信は別途確認します。

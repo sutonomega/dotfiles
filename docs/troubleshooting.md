@@ -22,7 +22,7 @@ IPv6 の通信経路は未解決です。この回避手順は npm の実行時�
 
 ## コピーが Windows 側に届かない
 
-`tmux show-buffer` で tmux 内にコピーできたことを確認します。次に端末の OSC52 対応、クリップボード許可、tmux の `set-clipboard` を確認します。Neovim の貼り付け操作には端末側の OSC52 読み取り応答も必要です。
+`tmux show-buffer` で tmux 内にコピーできたことを確認します。次に端末の OSC52 対応、クリップボード許可、tmux の `set-clipboard` を確認します。Neovim のレジスタ経由の貼り付けには、端末側からの OSC52 読み取り応答も必要です。tmux 内で読み取りの待機メッセージが出たら Ctrl+C で中断し、挿入モードにして端末アプリの貼り付け操作を使います。
 
 ## Neovim が起動しない
 

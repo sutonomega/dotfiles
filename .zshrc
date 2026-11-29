@@ -23,6 +23,8 @@ alias v="nvim"
 alias vi="nvim"
 alias vim="nvim"
 
+alias vivado_batch='vivado -mode batch'
+
 export PATH="$HOME/.local/bin:$PATH"
 
 if command -v tmux >/dev/null 2>&1 && [ -z "$TMUX" ]; then
@@ -33,5 +35,36 @@ fi
 autoload -Uz compinit
 compinit
 
+# UART
+# Tang Nano 9K FT2232
+# if00 : JTAG
+# if01 : UART
+uart_setup() {
+    local UART_DEV=/dev/serial/by-id/usb-SIPEED_JTAG_Debugger_FactoryAIOT_Pro-if01-port0
+
+    sudo modprobe usbserial
+    sudo modprobe ftdi_sio
+
+    echo "Waiting for UART device..."
+
+    for i in {1..10}; do
+        if [ -e $UART_DEV ]; then
+            stty -F $UART_DEV 115200 raw -echo -hupcl
+            echo "UART ready"
+            return 0
+        fi
+        sleep 1
+    done
+
+    echo "UART device not found"
+    return 1
+}
+uart_log() {
+    cat /dev/serial/by-id/usb-SIPEED_JTAG_Debugger_FactoryAIOT_Pro-if01-port0
+}
+
 # プロンプト設定
 PROMPT='%n@%m:%~ %# '
+export PATH="$PATH:$HOME/Xilinx/Vivado/2024.1/bin"
+# source $HOME/Xilinx/Vivado/2024.1/settings64.sh
+export PATH="$HOME/.cargo/bin:$PATH"
